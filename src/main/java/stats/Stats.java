@@ -4,9 +4,9 @@ package stats;
 import java.util.Arrays;
 
 /**
- * A class for calculating statistics from a collection of integer values.
+ * Calculates statistical metrics from a dynamic collection of integer values.
  *
- * @author YourName
+ * @author Rohit Shrestha
  */
 public class Stats {
 
@@ -15,9 +15,9 @@ public class Stats {
 	private int count;
 
 	/**
-	 * Constructs a Stats object with the specified capacity.
+	 * Constructs a Stats object with a specified maximum capacity.
 	 *
-	 * @param capacity maximum number of values that can be stored
+	 * @param capacity the maximum number of integers that can be stored
 	 */
 	public Stats(int capacity) {
 		numbers = new int[capacity];
@@ -26,7 +26,7 @@ public class Stats {
 	/**
 	 * Adds an integer value to the collection.
 	 *
-	 * @param value the integer value to add
+	 * @param value the integer value being appended
 	 */
 	public void addValue(int value) {
 		numbers[count] = value;
@@ -34,24 +34,24 @@ public class Stats {
 	}
 
 	/**
-	 * Returns the number of values actually added.
+	 * Returns the number of values currently stored.
 	 *
-	 * @return the current count of added values
+	 * @return the number of added values
 	 */
 	public int getCount() {
 		return this.count;
 	}
 
 	/**
-	 * Finds the maximum value in the collection.
+	 * Calculates the maximum value in the collection.
 	 *
-	 * @return the highest added value
+	 * @return the maximum integer value
 	 * @throws IllegalStateException if no values have been added
 	 */
 	public int getMax() {
 		if (count == 0) {
 			throw new IllegalStateException(
-					"No values have been added"
+					"No values have been added to calculate statistics."
 			);
 		}
 
@@ -67,15 +67,15 @@ public class Stats {
 	}
 
 	/**
-	 * Finds the minimum value in the collection.
+	 * Calculates the minimum value in the collection.
 	 *
-	 * @return the lowest added value
+	 * @return the minimum integer value
 	 * @throws IllegalStateException if no values have been added
 	 */
 	public int getMin() {
 		if (count == 0) {
 			throw new IllegalStateException(
-					"No values have been added"
+					"No values have been added to calculate statistics."
 			);
 		}
 
@@ -93,7 +93,7 @@ public class Stats {
 	/**
 	 * Calculates the sum of all added values.
 	 *
-	 * @return the total of all added values
+	 * @return the total sum of the stored integers
 	 */
 	public int getTotal() {
 		int total = 0;
@@ -108,21 +108,24 @@ public class Stats {
 	/**
 	 * Calculates the average of all added values.
 	 *
-	 * @return the average as a double
+	 * @return the average as a double value
 	 * @throws IllegalStateException if no values have been added
 	 */
 	public double getAverage() {
 		if (count == 0) {
 			throw new IllegalStateException(
-					"No values have been added"
+					"No values have been added to calculate statistics."
 			);
 		}
 
-		int total = getTotal();
-
-		return total / (double) count;
+		return getTotal() / (double) count;
 	}
 
+	/**
+	 * Returns the stored array as a string.
+	 *
+	 * @return a string representation of the numbers array
+	 */
 	@Override
 	public String toString() {
 		return Arrays.toString(numbers);
