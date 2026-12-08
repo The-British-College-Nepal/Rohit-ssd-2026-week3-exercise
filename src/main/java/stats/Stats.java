@@ -118,7 +118,9 @@ public class Stats {
 			);
 		}
 
-		return (double) getTotal() / count;
+		int total = getTotal();
+
+		return total / (double) count;
 	}
 
 	@Override
